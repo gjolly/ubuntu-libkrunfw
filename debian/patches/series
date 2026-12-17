@@ -1,2 +1,3 @@
 do-not-install-in-lib64.patch
 use-bundled-kernel.patch
+do-not-pass-makeflags-to-submake.patch

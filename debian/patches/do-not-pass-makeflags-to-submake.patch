@@ -1,0 +1,21 @@
+Description: Do not pass $(MAKEFLAGS) explicitly to recursive $(MAKE)
+ GNU Make already propagates MAKEFLAGS to recursive $(MAKE) invocations
+ via the environment. Passing $(MAKEFLAGS) on the command line breaks
+ GNU Make 4.3 (Ubuntu 24.04 noble), where single-letter flags such as "w"
+ appear without a leading "-" and are misinterpreted as a target name:
+   make[3]: *** No rule to make target 'w'.  Stop.
+Author: Gauthier Jolly <gauthier.jolly@canonical.com>
+Forwarded: no
+Last-Update: 2026-12-17
+
+--- a/Makefile
++++ b/Makefile
+@@ -105,7 +105,7 @@
+ 	cd $(KERNEL_SOURCES) ; $(MAKE) olddefconfig
+ 
+ $(KERNEL_BINARY_$(GUESTARCH)): $(KERNEL_SOURCES)
+-	cd $(KERNEL_SOURCES) ; rm -f .version ; $(MAKE) $(MAKEFLAGS) $(KERNEL_FLAGS)
++	cd $(KERNEL_SOURCES) ; rm -f .version ; $(MAKE) $(KERNEL_FLAGS)
+ 
+ ifeq ($(OS),Darwin)
+ $(KERNEL_C_BUNDLE):
