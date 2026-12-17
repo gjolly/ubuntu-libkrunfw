@@ -1,0 +1,5 @@
+libkrunfw (5.5.0+ds-1) unstable; urgency=medium
+
+  * Initial Package (Closes: #1141964)
+
+ -- Ben Westover <bjw@debian.org>  Sun, 12 Jul 2026 17:06:16 -0400

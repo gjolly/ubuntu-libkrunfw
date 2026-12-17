@@ -1,0 +1,20 @@
+Description: Use bundled kernel instead of downloading it
+Author: Ben Westover <bjw@debian.org>
+Forwarded: not-needed
+Last-Update: 2026-07-12
+
+--- a/Makefile
++++ b/Makefile
+@@ -98,11 +98,7 @@
+ 
+ all: $(KRUNFW_BINARY_$(OS))
+ 
+-$(KERNEL_TARBALL):
+-	@mkdir -p tarballs
+-	curl $(KERNEL_REMOTE) -o $(KERNEL_TARBALL)
+-
+-$(KERNEL_SOURCES): $(KERNEL_TARBALL)
++$(KERNEL_SOURCES):
+ 	tar xf $(KERNEL_TARBALL)
+ 	for patch in $(KERNEL_PATCHES); do patch -p1 -d $(KERNEL_SOURCES) < "$$patch"; done
+ 	cp config-libkrunfw$(VARIANT)_$(GUESTARCH) $(KERNEL_SOURCES)/.config

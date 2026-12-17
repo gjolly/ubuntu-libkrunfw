@@ -1,0 +1,16 @@
+Description: Install in /usr/lib rather than /usr/lib64
+Author: Ben Westover <bjw@debian.org>
+Forwarded: not-needed
+Last-Update: 2026-07-12
+
+--- a/Makefile
++++ b/Makefile
+@@ -73,7 +73,7 @@
+ KRUNFW_BASE_Windows = libkrunfw.dll
+ SONAME_Windows =
+ 
+-LIBDIR_Linux = lib64
++LIBDIR_Linux = lib
+ LIBDIR_Darwin = lib
+ LIBDIR_Windows = bin
+ 
